@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>MailForge — Settings</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link rel="stylesheet" href="/static/css/toast.css"/>
+  <link rel="icon" href="/static/img/favicon.svg"/>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="/static/img/logo.svg" alt="" width="20" height="20"/> MailForge</div>
+    <nav>
+      <div class="section-label">Workspace</div>
+      <a href="/">Dashboard</a>
+      <a href="/subscribers">Subscribers</a>
+      <a href="/builder">Campaign Builder</a>
+      <a href="/flow">Automation Flows</a>
+      <a href="/analytics">Analytics</a>
+      <div class="section-label">Config</div>
+      <a href="/settings">Settings</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="page-header">
+      <h1>Settings</h1>
+      <span class="meta">mailforge / smtp</span>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>SMTP Configuration</h2><span class="meta">stored locally</span></div>
+      <div class="form-group"><label>Host</label><input id="smtp-host" style="width:100%"/></div>
+      <div class="form-group"><label>Port</label><input id="smtp-port" style="width:100%"/></div>
+      <div class="form-group"><label>User</label><input id="smtp-user" style="width:100%"/></div>
+      <div class="form-group"><label>Password</label><input id="smtp-pass" type="password" style="width:100%"/></div>
+      <div class="form-group"><label>From</label><input id="smtp-from" style="width:100%"/></div>
+      <div style="margin-top:12px"><button class="btn primary" id="save-smtp-btn">Save</button></div>
+    </div>
+  </main>
+</div>
+<div class="toast-container"></div>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/builder.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const d = await MailForge.API.get("/api/settings/smtp");
+    document.getElementById("smtp-host").value = d.smtp_host || "";
+    document.getElementById("smtp-port").value = d.smtp_port || "587";
+    document.getElementById("smtp-user").value = d.smtp_user || "";
+    document.getElementById("smtp-pass").value = d.smtp_pass || "";
+    document.getElementById("smtp-from").value = d.mail_from || "";
+  } catch (e) { MailForge.toast("Error", e.message, "error"); }
+  document.getElementById("save-smtp-btn").addEventListener("click", async () => {
+    try {
+      await MailForge.API.post("/api/settings/smtp", {
+        host: document.getElementById("smtp-host").value,
+        port: document.getElementById("smtp-port").value,
+        user: document.getElementById("smtp-user").value,
+        pass: document.getElementById("smtp-pass").value,
+        from: document.getElementById("smtp-from").value,
+      });
+      MailForge.toast("Saved", "SMTP settings saved", "success");
+    } catch (e) { MailForge.toast("Error", e.message, "error"); }
+  });
+});
+</script>
+</body>
+</html>

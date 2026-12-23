@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>MailForge — Subscribers</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link rel="stylesheet" href="/static/css/toast.css"/>
+  <link rel="icon" href="/static/img/favicon.svg"/>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="/static/img/logo.svg" alt="" width="20" height="20"/> MailForge</div>
+    <nav>
+      <div class="section-label">Workspace</div>
+      <a href="/">Dashboard</a>
+      <a href="/subscribers">Subscribers</a>
+      <a href="/builder">Campaign Builder</a>
+      <a href="/flow">Automation Flows</a>
+      <a href="/analytics">Analytics</a>
+      <div class="section-label">Config</div>
+      <a href="/settings">Settings</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="page-header">
+      <h1>Subscribers</h1>
+      <span class="meta">mailforge / subscribers</span>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Add subscriber</h2></div>
+      <div class="form-row">
+        <input id="new-email" placeholder="email@example.com" style="flex:1"/>
+        <input id="new-name" placeholder="name" style="width:160px"/>
+        <button class="btn primary" id="add-subscriber-btn">Add</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><h2>Import CSV</h2></div>
+      <input type="file" id="csv-file" accept=".csv,text/csv" style="margin-bottom:8px"/>
+      <textarea id="csv-text" rows="4" style="width:100%" placeholder="email,name"></textarea>
+      <div style="margin-top:8px"><button class="btn" id="import-csv-btn">Import</button></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><h2>Lists</h2></div>
+      <div id="lists-info" class="mono" style="font-size:12px;color:var(--fg-muted)"></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-header"><h2>All subscribers</h2></div>
+      <table class="table" id="subscribers-table">
+        <thead><tr><th>ID</th><th>Email</th><th>Name</th><th>Status</th><th></th></tr></thead>
+        <tbody id="subscribers-table-body"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<div class="toast-container"></div>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/builder.js"></script>
+<script>
+document.getElementById("csv-file")?.addEventListener("change", e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { document.getElementById("csv-text").value = r.result; };
+  r.readAsText(f);
+});
+</script>
+</body>
+</html>

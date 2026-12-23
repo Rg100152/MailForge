@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>MailForge — Campaign Builder</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link rel="stylesheet" href="/static/css/toast.css"/>
+  <link rel="icon" href="/static/img/favicon.svg"/>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><img src="/static/img/logo.svg" alt="" width="20" height="20"/> MailForge</div>
+    <nav>
+      <div class="section-label">Workspace</div>
+      <a href="/">Dashboard</a>
+      <a href="/subscribers">Subscribers</a>
+      <a href="/builder">Campaign Builder</a>
+      <a href="/flow">Automation Flows</a>
+      <a href="/analytics">Analytics</a>
+      <div class="section-label">Config</div>
+      <a href="/settings">Settings</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="page-header">
+      <h1>Campaign Builder</h1>
+      <span class="meta">mailforge / builder</span>
+    </div>
+    <div class="form-row" style="margin-bottom:16px">
+      <input id="campaign-name" placeholder="Campaign name" style="flex:1"/>
+      <input id="campaign-subject" placeholder="Subject" style="flex:1"/>
+      <select id="campaign-list" style="width:160px"></select>
+      <input id="campaign-id" placeholder="id (for send)" style="width:90px"/>
+      <button class="btn primary" id="save-campaign-btn">Save</button>
+      <button class="btn" id="send-campaign-btn">Send</button>
+    </div>
+    <div class="builder-layout">
+      <div class="card">
+        <div class="card-header"><h2>Palette</h2></div>
+        <div class="palette">
+          <div class="palette-item" data-type="header">Header</div>
+          <div class="palette-item" data-type="text">Text</div>
+          <div class="palette-item" data-type="image">Image</div>
+          <div class="palette-item" data-type="button">Button</div>
+          <div class="palette-item" data-type="footer">Footer</div>
+          <div class="palette-item" data-type="divider">Divider</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Canvas</h2></div>
+        <div id="campaign-canvas" class="canvas"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Preview</h2><span class="meta">blocks</span></div>
+        <div id="preview" class="code-block">Save to preview</div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast-container"></div>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/builder.js"></script>
+</body>
+</html>
